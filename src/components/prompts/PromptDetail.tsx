@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Pencil, Trash2, Copy } from 'lucide-react'
+import { Pencil, Trash2, Copy, RotateCcw } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -14,18 +14,30 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog'
-import { useDeletePrompt } from '@/services/prompts'
+import {
+  useDeletePrompt,
+  useRestorePrompt,
+  usePermanentlyDeletePrompt,
+} from '@/services/prompts'
 import type { Prompt } from '@/lib/tauri-bindings'
 
 interface PromptDetailProps {
   prompt: Prompt
   onEdit: () => void
   onDeleted: () => void
+  isTrashView?: boolean
 }
 
-export function PromptDetail({ prompt, onEdit, onDeleted }: PromptDetailProps) {
+export function PromptDetail({
+  prompt,
+  onEdit,
+  onDeleted,
+  isTrashView = false,
+}: PromptDetailProps) {
   const { t } = useTranslation()
   const deletePrompt = useDeletePrompt()
+  const restorePrompt = useRestorePrompt()
+  const permanentlyDelete = usePermanentlyDeletePrompt()
 
   const handleCopy = async () => {
     try {
@@ -36,8 +48,16 @@ export function PromptDetail({ prompt, onEdit, onDeleted }: PromptDetailProps) {
     }
   }
 
-  const handleDelete = () => {
+  const handleSoftDelete = () => {
     deletePrompt.mutate(prompt.id, { onSuccess: onDeleted })
+  }
+
+  const handleRestore = () => {
+    restorePrompt.mutate(prompt.id, { onSuccess: onDeleted })
+  }
+
+  const handlePermanentDelete = () => {
+    permanentlyDelete.mutate(prompt.id, { onSuccess: onDeleted })
   }
 
   return (
@@ -57,34 +77,70 @@ export function PromptDetail({ prompt, onEdit, onDeleted }: PromptDetailProps) {
           <Button variant="ghost" size="icon" onClick={handleCopy}>
             <Copy className="size-4" />
           </Button>
-          <Button variant="ghost" size="icon" onClick={onEdit}>
-            <Pencil className="size-4" />
-          </Button>
-          <AlertDialog>
-            <AlertDialogTrigger asChild>
-              <Button variant="ghost" size="icon">
-                <Trash2 className="size-4" />
+
+          {isTrashView ? (
+            <>
+              <Button variant="ghost" size="icon" onClick={handleRestore}>
+                <RotateCcw className="size-4" />
               </Button>
-            </AlertDialogTrigger>
-            <AlertDialogContent>
-              <AlertDialogHeader>
-                <AlertDialogTitle>
-                  {t('prompts.deleteConfirm')}
-                </AlertDialogTitle>
-                <AlertDialogDescription>
-                  {t('prompts.deleteConfirmDescription')}
-                </AlertDialogDescription>
-              </AlertDialogHeader>
-              <AlertDialogFooter>
-                <AlertDialogCancel>
-                  {t('prompts.form.cancel')}
-                </AlertDialogCancel>
-                <AlertDialogAction onClick={handleDelete}>
-                  {t('prompts.deletePrompt')}
-                </AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button variant="ghost" size="icon">
+                    <Trash2 className="size-4" />
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>
+                      {t('prompts.deletePermanently')}
+                    </AlertDialogTitle>
+                    <AlertDialogDescription>
+                      {t('prompts.permanentDeleteConfirmDescription')}
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>
+                      {t('prompts.form.cancel')}
+                    </AlertDialogCancel>
+                    <AlertDialogAction onClick={handlePermanentDelete}>
+                      {t('prompts.deletePermanently')}
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+            </>
+          ) : (
+            <>
+              <Button variant="ghost" size="icon" onClick={onEdit}>
+                <Pencil className="size-4" />
+              </Button>
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button variant="ghost" size="icon">
+                    <Trash2 className="size-4" />
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>
+                      {t('prompts.deleteConfirm')}
+                    </AlertDialogTitle>
+                    <AlertDialogDescription>
+                      {t('prompts.deleteConfirmDescription')}
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>
+                      {t('prompts.form.cancel')}
+                    </AlertDialogCancel>
+                    <AlertDialogAction onClick={handleSoftDelete}>
+                      {t('prompts.deletePrompt')}
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+            </>
+          )}
         </div>
       </div>
 

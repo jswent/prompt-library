@@ -16,6 +16,8 @@ interface PromptListProps {
   labels: string[]
   activeFilters: string[]
   onToggleFilter: (label: string) => void
+  title: string
+  showCreate: boolean
 }
 
 export function PromptList({
@@ -27,19 +29,23 @@ export function PromptList({
   labels,
   activeFilters,
   onToggleFilter,
+  title,
+  showCreate,
 }: PromptListProps) {
   const { t } = useTranslation()
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex h-full flex-col border-r">
       <div className="flex items-center justify-between border-b px-3 py-2">
-        <h2 className="text-sm font-semibold">{t('prompts.title')}</h2>
-        <Button variant="ghost" size="icon" onClick={onCreate}>
-          <Plus className="size-4" />
-        </Button>
+        <h2 className="text-sm font-semibold truncate">{title}</h2>
+        {showCreate && (
+          <Button variant="ghost" size="icon" onClick={onCreate}>
+            <Plus className="size-4" />
+          </Button>
+        )}
       </div>
 
-      {labels.length > 0 && (
+      {showCreate && labels.length > 0 && (
         <div className="flex flex-wrap gap-1 border-b px-3 py-2">
           {labels.map(label => (
             <Badge

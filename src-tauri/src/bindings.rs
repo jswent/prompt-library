@@ -1,7 +1,7 @@
 use tauri_specta::{collect_commands, Builder};
 
 pub fn generate_bindings() -> Builder<tauri::Wry> {
-    use crate::commands::{notifications, preferences, prompts, quick_pane, recovery};
+    use crate::commands::{folders, notifications, preferences, prompts, quick_pane, recovery};
 
     Builder::<tauri::Wry>::new().commands(collect_commands![
         preferences::greet,
@@ -21,7 +21,15 @@ pub fn generate_bindings() -> Builder<tauri::Wry> {
         prompts::create_prompt,
         prompts::update_prompt,
         prompts::delete_prompt,
+        prompts::restore_prompt,
+        prompts::permanently_delete_prompt,
+        prompts::empty_trash,
+        prompts::move_prompt_to_folder,
         prompts::list_labels,
+        folders::list_folders,
+        folders::create_folder,
+        folders::update_folder,
+        folders::delete_folder,
     ])
 }
 

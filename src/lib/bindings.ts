@@ -144,11 +144,11 @@ async updateQuickPaneShortcut(shortcut: string | null) : Promise<Result<null, st
 }
 },
 /**
- * List all prompts, optionally filtered by labels.
+ * List prompts with optional filtering by labels, folder, and deleted status.
  */
-async listPrompts(labelFilter: string[] | null) : Promise<Result<Prompt[], string>> {
+async listPrompts(labelFilter: string[] | null, folderId: number | null, showDeleted: boolean | null) : Promise<Result<Prompt[], string>> {
     try {
-    return { status: "ok", data: await TAURI_INVOKE("list_prompts", { labelFilter }) };
+    return { status: "ok", data: await TAURI_INVOKE("list_prompts", { labelFilter, folderId, showDeleted }) };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
@@ -188,7 +188,7 @@ async updatePrompt(input: UpdatePrompt) : Promise<Result<Prompt, string>> {
 }
 },
 /**
- * Delete a prompt by ID.
+ * Soft-delete a prompt (move to trash).
  */
 async deletePrompt(id: number) : Promise<Result<null, string>> {
     try {
@@ -199,11 +199,99 @@ async deletePrompt(id: number) : Promise<Result<null, string>> {
 }
 },
 /**
- * List all distinct labels across all prompts.
+ * Restore a soft-deleted prompt.
+ */
+async restorePrompt(id: number) : Promise<Result<Prompt, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("restore_prompt", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Permanently delete a prompt (must already be in trash).
+ */
+async permanentlyDeletePrompt(id: number) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("permanently_delete_prompt", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Empty the trash (permanently delete all soft-deleted prompts).
+ */
+async emptyTrash() : Promise<Result<number, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("empty_trash") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Move a prompt to a folder (or remove from folder with folder_id = null).
+ */
+async movePromptToFolder(promptId: number, folderId: number | null) : Promise<Result<Prompt, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("move_prompt_to_folder", { promptId, folderId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * List all distinct labels across all non-deleted prompts.
  */
 async listLabels() : Promise<Result<string[], string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("list_labels") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * List all folders with prompt counts (excluding deleted prompts).
+ */
+async listFolders() : Promise<Result<Folder[], string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("list_folders") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Create a new folder.
+ */
+async createFolder(input: CreateFolder) : Promise<Result<Folder, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("create_folder", { input }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Update a folder's name.
+ */
+async updateFolder(input: UpdateFolder) : Promise<Result<Folder, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("update_folder", { input }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Delete a folder. Prompts in this folder are moved to "no folder" (not deleted).
+ */
+async deleteFolder(id: number) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("delete_folder", { id }) };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
@@ -237,14 +325,22 @@ quick_pane_shortcut: string | null;
  */
 language: string | null }
 /**
+ * Input for creating a new folder.
+ */
+export type CreateFolder = { name: string }
+/**
  * Input for creating a new prompt.
  */
-export type CreatePrompt = { title: string; content: string; model_type: string | null; labels: string[] }
+export type CreatePrompt = { title: string; content: string; model_type: string | null; folder_id: number | null; labels: string[] }
+/**
+ * A folder for organizing prompts.
+ */
+export type Folder = { id: number; name: string; sort_order: number; prompt_count: number; created_at: string; updated_at: string }
 export type JsonValue = null | boolean | number | string | JsonValue[] | Partial<{ [key in string]: JsonValue }>
 /**
  * A prompt with its metadata, returned from queries.
  */
-export type Prompt = { id: number; title: string; content: string; model_type: string | null; labels: string[]; created_at: string; updated_at: string }
+export type Prompt = { id: number; title: string; content: string; model_type: string | null; folder_id: number | null; labels: string[]; deleted_at: string | null; created_at: string; updated_at: string }
 /**
  * Error types for recovery operations (typed for frontend matching)
  */
@@ -269,6 +365,10 @@ export type RecoveryError =
  * JSON serialization/deserialization error
  */
 { type: "ParseError"; message: string }
+/**
+ * Input for renaming a folder.
+ */
+export type UpdateFolder = { id: number; name: string | null }
 /**
  * Input for updating an existing prompt. All fields optional for partial updates.
  */

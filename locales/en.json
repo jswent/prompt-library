@@ -114,7 +114,10 @@
   "prompts.editPrompt": "Edit Prompt",
   "prompts.deletePrompt": "Delete",
   "prompts.deleteConfirm": "Delete this prompt?",
-  "prompts.deleteConfirmDescription": "This action cannot be undone.",
+  "prompts.deleteConfirmDescription": "This prompt will be moved to Recently Deleted.",
+  "prompts.permanentDeleteConfirmDescription": "This action cannot be undone.",
+  "prompts.deletePermanently": "Delete Permanently",
+  "prompts.restore": "Restore",
   "prompts.noPrompts": "No prompts yet",
   "prompts.noPromptsDescription": "Create your first prompt to get started.",
   "prompts.copySuccess": "Prompt copied to clipboard",
@@ -130,5 +133,11 @@
   "prompts.form.labels": "Labels",
   "prompts.form.labelsPlaceholder": "Add labels...",
   "prompts.form.save": "Save",
-  "prompts.form.cancel": "Cancel"
+  "prompts.form.cancel": "Cancel",
+
+  "folders.allPrompts": "All Prompts",
+  "folders.recentlyDeleted": "Recently Deleted",
+  "folders.newFolder": "New Folder",
+  "folders.defaultName": "Untitled Folder",
+  "folders.deleteConfirm": "Delete this folder? Prompts will be moved to All Prompts."
 }

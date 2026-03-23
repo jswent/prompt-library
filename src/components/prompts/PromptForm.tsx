@@ -27,9 +27,10 @@ const MODEL_OPTIONS = [
 interface PromptFormProps {
   prompt?: Prompt
   onDone: () => void
+  folderId?: number | null
 }
 
-export function PromptForm({ prompt, onDone }: PromptFormProps) {
+export function PromptForm({ prompt, onDone, folderId }: PromptFormProps) {
   const { t } = useTranslation()
   const createPrompt = useCreatePrompt()
   const updatePrompt = useUpdatePrompt()
@@ -88,6 +89,7 @@ export function PromptForm({ prompt, onDone }: PromptFormProps) {
           title,
           content,
           model_type: modelType || null,
+          folder_id: folderId ?? null,
           labels,
         },
         { onSuccess: onDone }

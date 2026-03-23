@@ -3,3 +3,4 @@ export {
   PromptSidebar,
   PromptContent,
 } from './PromptLibrary'
+export type { SidebarView } from './PromptLibrary'

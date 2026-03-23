@@ -114,7 +114,10 @@
   "prompts.editPrompt": "تعديل المطالبة",
   "prompts.deletePrompt": "حذف",
   "prompts.deleteConfirm": "حذف هذه المطالبة؟",
-  "prompts.deleteConfirmDescription": "لا يمكن التراجع عن هذا الإجراء.",
+  "prompts.deleteConfirmDescription": "سيتم نقل هذه المطالبة إلى المحذوفة مؤخرًا.",
+  "prompts.permanentDeleteConfirmDescription": "لا يمكن التراجع عن هذا الإجراء.",
+  "prompts.deletePermanently": "حذف نهائي",
+  "prompts.restore": "استعادة",
   "prompts.noPrompts": "لا توجد مطالبات",
   "prompts.noPromptsDescription": "أنشئ أول مطالبة للبدء.",
   "prompts.copySuccess": "تم نسخ المطالبة إلى الحافظة",
@@ -130,5 +133,11 @@
   "prompts.form.labels": "التسميات",
   "prompts.form.labelsPlaceholder": "إضافة تسميات...",
   "prompts.form.save": "حفظ",
-  "prompts.form.cancel": "إلغاء"
+  "prompts.form.cancel": "إلغاء",
+
+  "folders.allPrompts": "جميع المطالبات",
+  "folders.recentlyDeleted": "المحذوفة مؤخرًا",
+  "folders.newFolder": "مجلد جديد",
+  "folders.defaultName": "مجلد بدون عنوان",
+  "folders.deleteConfirm": "حذف هذا المجلد؟ سيتم نقل المطالبات إلى جميع المطالبات."
 }

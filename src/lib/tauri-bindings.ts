@@ -24,10 +24,13 @@
 export { commands, type Result } from './bindings'
 export type {
   AppPreferences,
+  CreateFolder,
   CreatePrompt,
+  Folder,
   JsonValue,
   Prompt,
   RecoveryError,
+  UpdateFolder,
   UpdatePrompt,
 } from './bindings'
 

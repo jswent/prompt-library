@@ -90,7 +90,9 @@ pub struct Prompt {
     pub title: String,
     pub content: String,
     pub model_type: Option<String>,
+    pub folder_id: Option<i32>,
     pub labels: Vec<String>,
+    pub deleted_at: Option<String>,
     pub created_at: String,
     pub updated_at: String,
 }
@@ -101,6 +103,7 @@ pub struct CreatePrompt {
     pub title: String,
     pub content: String,
     pub model_type: Option<String>,
+    pub folder_id: Option<i32>,
     pub labels: Vec<String>,
 }
 
@@ -112,6 +115,34 @@ pub struct UpdatePrompt {
     pub content: Option<String>,
     pub model_type: Option<String>,
     pub labels: Option<Vec<String>>,
+}
+
+// ============================================================================
+// Folders
+// ============================================================================
+
+/// A folder for organizing prompts.
+#[derive(Debug, Clone, Serialize, Deserialize, Type)]
+pub struct Folder {
+    pub id: i32,
+    pub name: String,
+    pub sort_order: i32,
+    pub prompt_count: i32,
+    pub created_at: String,
+    pub updated_at: String,
+}
+
+/// Input for creating a new folder.
+#[derive(Debug, Clone, Serialize, Deserialize, Type)]
+pub struct CreateFolder {
+    pub name: String,
+}
+
+/// Input for renaming a folder.
+#[derive(Debug, Clone, Serialize, Deserialize, Type)]
+pub struct UpdateFolder {
+    pub id: i32,
+    pub name: Option<String>,
 }
 
 // ============================================================================

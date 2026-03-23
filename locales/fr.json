@@ -114,7 +114,10 @@
   "prompts.editPrompt": "Modifier le Prompt",
   "prompts.deletePrompt": "Supprimer",
   "prompts.deleteConfirm": "Supprimer ce prompt ?",
-  "prompts.deleteConfirmDescription": "Cette action est irréversible.",
+  "prompts.deleteConfirmDescription": "Ce prompt sera déplacé vers les éléments supprimés.",
+  "prompts.permanentDeleteConfirmDescription": "Cette action est irréversible.",
+  "prompts.deletePermanently": "Supprimer définitivement",
+  "prompts.restore": "Restaurer",
   "prompts.noPrompts": "Aucun prompt",
   "prompts.noPromptsDescription": "Créez votre premier prompt pour commencer.",
   "prompts.copySuccess": "Prompt copié dans le presse-papiers",
@@ -130,5 +133,11 @@
   "prompts.form.labels": "Étiquettes",
   "prompts.form.labelsPlaceholder": "Ajouter des étiquettes...",
   "prompts.form.save": "Enregistrer",
-  "prompts.form.cancel": "Annuler"
+  "prompts.form.cancel": "Annuler",
+
+  "folders.allPrompts": "Tous les Prompts",
+  "folders.recentlyDeleted": "Supprimés récemment",
+  "folders.newFolder": "Nouveau Dossier",
+  "folders.defaultName": "Dossier sans titre",
+  "folders.deleteConfirm": "Supprimer ce dossier ? Les prompts seront déplacés vers Tous les Prompts."
 }
